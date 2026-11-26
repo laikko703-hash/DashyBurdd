@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up Java
@@ -23,7 +23,10 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Android SDK packages
+      - name: Accept Android licenses
+        run: yes | sdkmanager --licenses
+
+      - name: Install Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
@@ -31,7 +34,7 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract game project
+      - name: Extract game
         run: unzip -o BirdDash-project-updated.zip -d .
 
       - name: Build APK
@@ -42,4 +45,5 @@ jobs:
         with:
           name: Dashy-Burdd-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
           
